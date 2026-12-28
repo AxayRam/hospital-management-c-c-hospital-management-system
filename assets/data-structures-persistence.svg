@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 860" width="1280" height="860">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16A34A"/>
+    </marker>
+    <style>
+      .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 26px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; fill: #475569; }
+      .hdr { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+      .dark-hdr { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #0F172A; }
+      .txt { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12.5px; fill: #334155; }
+      .code { font-family: 'Consolas', 'Courier New', monospace; font-size: 12px; fill: #0F172A; }
+      .file { font-family: 'Consolas', 'Courier New', monospace; font-size: 13px; font-weight: 700; fill: #0F172A; }
+      .pill { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 700; }
+    </style>
+  </defs>
+
+  <!-- White Background -->
+  <rect x="0" y="0" width="1280" height="860" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="640" y="40" text-anchor="middle" class="title">In-Memory Data Structures &amp; Binary Persistence Mapping</text>
+  <text x="640" y="64" text-anchor="middle" class="subtitle">Exact mapping between C heap structures (arrays, linked list, FIFO queue, LIFO stack) and binary .data files</text>
+
+  <!-- ==================== TOP SECTION: OWNER MODULE ==================== -->
+  <rect x="40" y="88" width="1200" height="224" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+  <rect x="40" y="88" width="1200" height="36" rx="12" fill="#1D4ED8"/>
+  <rect x="40" y="112" width="1200" height="12" fill="#1D4ED8"/>
+  <text x="640" y="111" text-anchor="middle" class="hdr">OWNER MODULE — Nested Dynamic Arrays (owner.c)</text>
+
+  <!-- Box 1: department *depa -->
+  <rect x="64" y="142" width="320" height="150" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="224" y="164" text-anchor="middle" class="dark-hdr">department *depa (Max 5)</text>
+  <text x="224" y="182" text-anchor="middle" class="code">depart[5] stores doctor counts</text>
+  <rect x="82" y="194" width="284" height="26" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1"/>
+  <text x="224" y="211" text-anchor="middle" class="code">[0] "EMERGENCY" (Protected) | *doc</text>
+  <rect x="82" y="226" width="284" height="26" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="224" y="243" text-anchor="middle" class="code">[1] Custom Dept (20B)       | *doc</text>
+  <rect x="82" y="258" width="284" height="24" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="224" y="274" text-anchor="middle" class="txt">... up to [depa_cnt - 1] (realloc/memmove)</text>
+
+  <!-- Arrow Box 1 -> Box 2 -->
+  <line x1="384" y1="216" x2="438" y2="216" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="411" y="206" text-anchor="middle" class="pill" fill="#2563EB">*doc</text>
+
+  <!-- Box 2: doctor_data *doc -->
+  <rect x="442" y="142" width="340" height="150" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="612" y="164" text-anchor="middle" class="dark-hdr">doctor_data *doc (Max 5 / Dept)</text>
+  <text x="612" y="182" text-anchor="middle" class="txt">Dynamically resized per department</text>
+  <rect x="462" y="194" width="300" height="84" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="476" y="214" class="code">char doct_name[20]; // Doctor name</text>
+  <text x="476" y="232" class="code">char deg[10];       // Qualification</text>
+  <text x="476" y="250" class="code">int  fee;           // Fees (RS)</text>
+  <text x="476" y="268" class="code">int  exper;         // Experience (yrs)</text>
+
+  <!-- Arrow Box 2 -> File -->
+  <line x1="782" y1="216" x2="846" y2="216" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="814" y="204" text-anchor="middle" class="pill" fill="#2563EB">fwrite</text>
+
+  <!-- Box 3: hospital_owner.data -->
+  <rect x="850" y="142" width="366" height="150" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
+  <text x="1033" y="164" text-anchor="middle" class="file">hospital_owner.data</text>
+  <text x="1033" y="182" text-anchor="middle" class="txt">Sequential binary layout on disk</text>
+  <rect x="868" y="194" width="330" height="84" rx="6" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="882" y="214" class="code">1. hos_name[100]        (100 bytes)</text>
+  <text x="882" y="232" class="code">2. depa_cnt             (int, 4 bytes)</text>
+  <text x="882" y="250" class="code">3. Loop i = 0..depa_cnt-1:</text>
+  <text x="882" y="268" class="code">   depa_name[20] + depart[i] + doc[]</text>
+
+  <!-- ==================== BOTTOM SECTION: PATIENT MODULE ==================== -->
+  <!-- Card 1: Registered List -->
+  <rect x="40" y="336" width="380" height="360" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="40" y="336" width="380" height="38" rx="12" fill="#2563EB"/>
+  <rect x="40" y="362" width="380" height="12" fill="#2563EB"/>
+  <text x="230" y="360" text-anchor="middle" class="hdr">1. Registered List (Singly Linked List)</text>
+
+  <text x="60" y="398" class="code">Head: pd *node   |   Counter: int id</text>
+  <rect x="60" y="414" width="144" height="72" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="132" y="434" text-anchor="middle" class="code" font-weight="700">Node (pd)</text>
+  <text x="72" y="452" class="code">id=1, name[20]</text>
+  <text x="72" y="468" class="code">age, disease[20]</text>
+  <text x="72" y="482" class="code">*next ----------&gt;</text>
+
+  <line x1="204" y1="450" x2="236" y2="450" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <rect x="240" y="414" width="112" height="72" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="296" y="434" text-anchor="middle" class="code" font-weight="700">Node 2</text>
+  <text x="252" y="454" class="code">id=2 ...</text>
+  <text x="252" y="472" class="code">*next -&gt;</text>
+
+  <line x1="352" y1="450" x2="374" y2="450" stroke="#2563EB" stroke-width="2"/>
+  <text x="394" y="454" text-anchor="middle" class="code" font-weight="700">NULL</text>
+
+  <text x="60" y="514" class="txt">• Option [1] appends new node at tail (O(n))</text>
+  <text x="60" y="534" class="txt">• Options [2],[3] traverse &amp; search by ID</text>
+  <text x="60" y="554" class="txt">• Option [7] deletes by ID across all 3 lists</text>
+
+  <line x1="230" y1="566" x2="230" y2="596" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <rect x="60" y="598" width="340" height="80" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="230" y="620" text-anchor="middle" class="file">patient_list.data</text>
+  <text x="230" y="642" text-anchor="middle" class="code">int id (next ID counter)</text>
+  <text x="230" y="662" text-anchor="middle" class="code">+ N * sizeof(pd) structs</text>
+
+  <!-- Card 2: Waiting Queue -->
+  <rect x="450" y="336" width="380" height="360" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <rect x="450" y="336" width="380" height="38" rx="12" fill="#EA580C"/>
+  <rect x="450" y="362" width="380" height="12" fill="#EA580C"/>
+  <text x="640" y="360" text-anchor="middle" class="hdr">2. Waiting Queue (FIFO Linked Queue)</text>
+
+  <text x="470" y="398" class="code">Pointers: pd *front   |   pd *rear</text>
+  <rect x="470" y="414" width="126" height="72" rx="6" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="533" y="434" text-anchor="middle" class="pill" fill="#C2410C">FRONT (Dequeue)</text>
+  <text x="482" y="454" class="code">Patient A</text>
+  <text x="482" y="472" class="code">*next -----&gt;</text>
+
+  <line x1="596" y1="450" x2="628" y2="450" stroke="#EA580C" stroke-width="2" marker-end="url(#arr-orange)"/>
+
+  <rect x="632" y="414" width="126" height="72" rx="6" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="695" y="434" text-anchor="middle" class="pill" fill="#C2410C">REAR (Enqueue)</text>
+  <text x="644" y="454" class="code">Patient B</text>
+  <text x="644" y="472" class="code">*next -&gt;</text>
+
+  <text x="790" y="454" text-anchor="middle" class="code" font-weight="700">NULL</text>
+
+  <text x="470" y="514" class="txt">• Option [4] verifies ID in List, blocks duplicates</text>
+  <text x="470" y="534" class="txt">• Copies pd struct to heap &amp; appends at rear O(1)</text>
+  <text x="470" y="554" class="txt">• Option [5] pops front node &amp; updates rear</text>
+
+  <line x1="640" y1="566" x2="640" y2="596" stroke="#EA580C" stroke-width="2" marker-end="url(#arr-orange)"/>
+  <rect x="470" y="598" width="340" height="80" rx="8" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.6"/>
+  <text x="640" y="620" text-anchor="middle" class="file">patient_queue.data</text>
+  <text x="640" y="642" text-anchor="middle" class="code">M * sizeof(pd) structs (FIFO order)</text>
+  <text x="640" y="662" text-anchor="middle" class="code">Restores both front &amp; rear on load</text>
+
+  <!-- Card 3: Consulted History -->
+  <rect x="860" y="336" width="380" height="360" rx="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+  <rect x="860" y="336" width="380" height="38" rx="12" fill="#16A34A"/>
+  <rect x="860" y="362" width="380" height="12" fill="#16A34A"/>
+  <text x="1050" y="360" text-anchor="middle" class="hdr">3. Consulted History (LIFO Linked Stack)</text>
+
+  <text x="880" y="398" class="code">Head: pd *top (Most Recent First)</text>
+  <rect x="880" y="414" width="136" height="72" rx="6" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="948" y="434" text-anchor="middle" class="pill" fill="#15803D">TOP (Latest)</text>
+  <text x="892" y="454" class="code">Called Now</text>
+  <text x="892" y="472" class="code">*next -----&gt;</text>
+
+  <line x1="1016" y1="450" x2="1048" y2="450" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <rect x="1052" y="414" width="118" height="72" rx="6" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="1111" y="434" text-anchor="middle" class="pill" fill="#15803D">OLDER</text>
+  <text x="1064" y="454" class="code">Previous</text>
+  <text x="1064" y="472" class="code">*next -&gt;</text>
+
+  <text x="1202" y="454" text-anchor="middle" class="code" font-weight="700">NULL</text>
+
+  <text x="880" y="514" class="txt">• Option [5] moves dequeued node to top O(1)</text>
+  <text x="880" y="534" class="txt">• Option [6] peeks top without popping O(1)</text>
+  <text x="880" y="554" class="txt">• Zero extra malloc during dequeue -&gt; push</text>
+
+  <line x1="1050" y1="566" x2="1050" y2="596" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-green)"/>
+  <rect x="880" y="598" width="340" height="80" rx="8" fill="#FFFFFF" stroke="#15803D" stroke-width="1.6"/>
+  <text x="1050" y="620" text-anchor="middle" class="file">patient_consulted.data</text>
+  <text x="1050" y="642" text-anchor="middle" class="code">K * sizeof(pd) structs (LIFO order)</text>
+  <text x="1050" y="662" text-anchor="middle" class="code">Restores top pointer on startup</text>
+
+  <!-- ==================== BOTTOM CALLOUT BAR ==================== -->
+  <rect x="40" y="716" width="1200" height="116" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8"/>
+  <text x="64" y="744" class="dark-hdr" fill="#5B21B6">Data Integrity Mechanisms: Cascading Deletion &amp; Pointer Sanitization</text>
+  <text x="64" y="770" class="txt"><tspan font-weight="700" fill="#0F172A">1. Cascading Delete (Option 7 — delete_petient):</tspan> Invokes <tspan class="code">remove_id()</tspan> sequentially on <tspan class="code">&amp;node</tspan>, <tspan class="code">&amp;front</tspan>, and <tspan class="code">&amp;top</tspan>, recomputes <tspan class="code">rear</tspan> in the queue, and immediately syncs all 3 files.</text>
+  <text x="64" y="794" class="txt"><tspan font-weight="700" fill="#0F172A">2. Deserialization Safety (read_pd_nodes):</tspan> Because <tspan class="code">fwrite(cur, sizeof(pd), 1, fp)</tspan> writes raw struct bytes including stale <tspan class="code">next</tspan> addresses, every loaded node explicitly</text>
+  <text x="64" y="814" class="txt">    clears <tspan class="code">newnode-&gt;next = NULL</tspan> immediately after <tspan class="code">fread()</tspan> and rebuilds clean heap links.</text>
+</svg>
