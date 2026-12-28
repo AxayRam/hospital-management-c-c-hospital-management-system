@@ -137,29 +137,7 @@ HOSPITAL_MANAGMENT/
 ├── patient.c                             # Patient list, queue, stack & 3-file save/load
 └── README.md                             # Project documentation
 ```
-
 ---
-
-## How to Compile & Run
-
-> **Platform Note:** This code uses `<stdio_ext.h>` (`__fpurge(stdin)`), which works on **Linux** (or **WSL / Ubuntu** on Windows) with GCC.
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/AxayRam/<your-repo-name>.git
-   cd <your-repo-name>
-   ```
-
-2. **Compile all C files together:**
-   ```bash
-   gcc -Wall -Wextra hospital.c owner.c patient.c -o hospital
-   ```
-   *(Or with `cc`: `cc hospital.c owner.c patient.c -o hospital`)*
-
-3. **Run the program:**
-   ```bash
-   ./hospital
-   ```
 
 ### Quick First-Time Usage
 1. Type your **Hospital Name** when asked.
