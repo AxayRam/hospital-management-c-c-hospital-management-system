@@ -14,18 +14,20 @@ A modular, multi-file **Hospital Management System** engineered in **C** that cl
 
 ## Table of Contents
 
-- [Executive Overview & Engineering Highlights](#executive-overview--engineering-highlights)
-- [System Architecture](#system-architecture)
-- [Execution & Authentication Flow](#execution--authentication-flow)
-- [Patient Lifecycle & Clinical Workflow](#patient-lifecycle--clinical-workflow)
-- [Data Structures & Binary Persistence Mapping](#data-structures--binary-persistence-mapping)
-- [Core Features](#core-features)
-- [Binary File Schema & Memory Layout](#binary-file-schema--memory-layout)
-- [Module & Function Reference](#module--function-reference)
-- [Project File Structure](#project-file-structure)
-- [Build, Run & Usage Guide](#build-run--usage-guide)
-- [Menu & Credential Reference](#menu--credential-reference)
-- [Engineering Notes, Limitations & Future Roadmap](#engineering-notes-limitations--future-roadmap)
+| # | Section | Overview |
+| :---: | :--- | :--- |
+| `01` | [Executive Overview & Engineering Highlights](#executive-overview--engineering-highlights) | Design goals, modular boundaries, heap memory model, and reliability highlights |
+| `02` | [System Architecture](#system-architecture) | Visual architecture diagram and responsibility split across `.c` and `.h` files |
+| `03` | [Execution & Authentication Flow](#execution--authentication-flow) | High-level & detailed flowcharts for startup hydration, PIN checks, and lockouts |
+| `04` | [Patient Lifecycle & Clinical Workflow](#patient-lifecycle--clinical-workflow) | Step-by-step clinical workflow from registration to queue triage and consultation |
+| `05` | [Data Structures & Binary Persistence Mapping](#data-structures--binary-persistence-mapping) | Visual mapping of arrays, linked list, FIFO queue, LIFO stack, and `.data` files |
+| `06` | [Core Features](#core-features) | Detailed capabilities of the Owner Administration Portal and User / Patient Portal |
+| `07` | [Binary File Schema & Memory Layout](#binary-file-schema--memory-layout) | Core C `struct` definitions and sequential byte-level binary file formats |
+| `08` | [Module & Function Reference](#module--function-reference) | Complete function-by-function API table across `hospital.c`, `owner.c`, and `patient.c` |
+| `09` | [Project File Structure](#project-file-structure) | Repository directory tree covering source files, headers, and diagram assets |
+| `10` | [Build, Run & Usage Guide](#build-run--usage-guide) | Linux/GCC prerequisites, compilation commands, and first-run setup walkthrough |
+| `11` | [Menu & Credential Reference](#menu--credential-reference) | Default PINs, lockout policy, and full Owner & Patient command reference tables |
+| `12` | [Engineering Notes, Limitations & Future Roadmap](#engineering-notes-limitations--future-roadmap) | Code-review observations, platform constraints, edge cases, and planned improvements |
 
 ---
 
