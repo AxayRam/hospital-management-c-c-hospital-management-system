@@ -1,246 +1,232 @@
-# 🏥 Hospital Management System in C
+# Hospital Management System in C
 
-![Language](https://img.shields.io/badge/Language-C-blue.svg)
-![Platform](https://img.shields.io/badge/Platform-Linux%20(glibc)-lightgrey.svg)
-![Compiler](https://img.shields.io/badge/Compiler-GCC%20%2F%20CC-green.svg)
-![Data Structures](https://img.shields.io/badge/Data%20Structures-Linked%20List%20%7C%20Queue%20%7C%20Stack-orange.svg)
+![Language](https://img.shields.io/badge/Language-C-blue?style=flat-square&logo=c)
+![Architecture](https://img.shields.io/badge/Architecture-Multi--File%20Modular-teal?style=flat-square)
+![Data Structures](https://img.shields.io/badge/Data%20Structures-Linked%20List%20%7C%20Queue%20%7C%20Stack-orange?style=flat-square)
+![Storage](https://img.shields.io/badge/Storage-Binary%20File%20Persistence-green?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-Linux%20(GCC)-lightgrey?style=flat-square&logo=linux)
 
-A modular, menu-driven **Hospital Management System** developed in C. This project demonstrates the practical application of **Structures, Dynamic Memory Allocation, Singly Linked Lists, FIFO Queues, LIFO Stacks, Binary File Handling, and Multi-File Modular Programming**.
+A modular, multi-file **Hospital Management System** written in **C** that separates administration (**Owner Portal**) and daily clinical operations (**User / Patient Portal**) using dynamic memory allocation, linked lists, FIFO queues, LIFO stacks, and persistent binary file storage across separate data files.
 
-The application provides dedicated **Owner** and **Patient / User** portals to manage hospital departments, doctor rosters, patient registrations, consultation queues, and consultation history with persistent binary file storage across runs.
-
----
-
-## 📑 Table of Contents
-
-- [Features](#-features)
-- [Technologies & Concepts Used](#-technologies--concepts-used)
-- [Data Structures Architecture](#-data-structures-architecture)
-- [Project Structure](#-project-structure)
-- [Prerequisites](#-prerequisites)
-- [Compilation & Execution](#-compilation--execution)
-- [Application Usage](#-application-usage)
-- [File Persistence & Data Storage](#-file-persistence--data-storage)
-- [Default Login Credentials](#-default-login-credentials)
-- [Learning Outcomes](#-learning-outcomes)
-- [Author](#-author)
+> **Author:** [AxayRam (RAM AXAY)](https://github.com/AxayRam)
 
 ---
 
-## 📌 Features
+## Table of Contents
 
-### 1. Owner Management Portal
-
-- **Hospital Initialization:** Configure the hospital name during first-time setup.
-- **Department Management:**
-  - Create **1–5 departments** dynamically.
-  - Reserve department index `0` for **`EMERGENCY`** (protected from deletion and duplicate naming).
-  - Add new departments and delete non-emergency departments dynamically.
-- **Doctor Management:**
-  - Maintain **1–5 doctors per department**.
-  - Store each doctor's **name**, **degree/qualification**, **consultation fee**, and **years of experience**.
-  - Add doctors to existing departments or remove doctors dynamically.
-- **Hospital Overview:** Print complete hospital, department, and doctor records in a formatted view.
-- **Persistent Configuration:** Save hospital configuration, departments, and doctor records to `hospital_owner.data`.
-
-### 2. Patient Management Portal
-
-- **Patient Registration:** Register patients with auto-incremented unique IDs, name, age, and disease description.
-- **View All Patients:** Traverse and display all registered patient records.
-- **Search Patient:** Look up a patient record directly by unique ID.
-- **Waiting Queue (FIFO):** Add registered patients to a consultation queue with duplicate-entry prevention.
-- **Patient Consultation:** Call the next patient in queue order and move the record to consultation history.
-- **Consultation History (LIFO):** Inspect the most recently consulted patient from the history stack.
-- **Patient Deletion:** Remove a patient record by ID across the registered list, waiting queue, and consultation history.
-- **Automatic & Manual Saving:** Automatically persists patient data after registration, queueing, consultation, and deletion, with an explicit manual save option as well.
-
-### 3. Authentication & Validation
-
-- Password-protected **Owner** and **User** portals with a **3-attempt lockout**.
-- Blocks User Portal access until the Owner configures at least one department.
-- Validates department limits (`1–5`), doctor limits (`1–5`), and menu selections.
+- [Features](#features)
+- [System Architecture](#system-architecture)
+- [Program Flow & Working](#program-flow--working)
+- [Data Structures & File Persistence](#data-structures--file-persistence)
+- [Project File Structure](#project-file-structure)
+- [How to Compile & Run](#how-to-compile--run)
+- [Default Credentials](#default-credentials)
+- [Menu Reference](#menu-reference)
 
 ---
 
-## 🛠️ Technologies & Concepts Used
+## Features
 
-| Technology / Concept | Implementation |
-| --- | --- |
-| **Programming Language** | C (C99 or later) |
-| **Structures** | `doctor_data`, `department`, `pd` (patient node) |
-| **Dynamic Memory Allocation** | `malloc()`, `realloc()`, `free()`, `memmove()` |
-| **Singly Linked List** | Registered patient record storage & search |
-| **Queue (FIFO)** | Patient waiting queue (`front`, `rear`) |
-| **Stack (LIFO)** | Recently consulted patient history (`top`) |
-| **File Handling** | Binary persistence (`fopen`, `fread`, `fwrite`, `fclose`) |
-| **Modular Programming** | Separate `.h` interfaces and `.c` modules |
-| **Authentication** | Role-based PIN login with attempt counter |
-| **Compiler** | GCC / CC (Linux / glibc) |
+### Owner Portal (Administration)
+- **Hospital Initialization:** Captures the hospital name on first launch and automatically sets `EMERGENCY` as the default protected department.
+- **Department Management:** Supports up to **5 departments** (`owner_input_depa`, `add_department`, `delete_department`), protecting the `EMERGENCY` department from deletion.
+- **Doctor Management:** Supports up to **5 doctors per department** with name, degree, consultation fee, and years of experience (`doctor_input_data`, `add_doctor_data_into_department`, `remove_doctor_data_into_department`).
+- **Owner Persistence:** Saves and reloads the hospital name, departments, and doctor arrays to `hospital_owner.data`.
+
+### User / Patient Portal (Operations)
+- **Patient Registration (Singly Linked List):** Registers patients with auto-incrementing IDs, name, age, and disease, with full list viewing and ID search.
+- **Waiting Queue (FIFO Queue):** Enqueues registered patients (`front` / `rear`) without allowing duplicate queue entries.
+- **Consultation History (LIFO Stack):** Dequeues the next waiting patient for consultation and pushes the record onto the history stack (`top`) for instant lookup via *Last Consulted*.
+- **Cascading Deletion:** Deleting a patient by ID removes their record from the registered list, waiting queue, and consultation history simultaneously.
+- **Multi-File Patient Persistence:** Automatically saves and loads registered patients, waiting queue, and consulted history in **three separate binary files**.
 
 ---
 
-## 🧠 Data Structures Architecture
+## System Architecture
 
-| Component | Data Structure | Purpose |
-| --- | --- | --- |
-| **Departments (`depa`)** | Dynamic Array (`malloc` / `realloc`) | Stores up to 5 hospital departments |
-| **Doctors (`doc`)** | Dynamic Array (`malloc` / `realloc`) | Stores up to 5 doctors per department |
-| **Registered Patients (`node`)** | Singly Linked List | Supports insertion, traversal, search, and deletion |
-| **Waiting Queue (`front`, `rear`)** | Linked Queue (FIFO) | Calls patients in First-In, First-Out order |
-| **Consulted History (`top`)** | Linked Stack (LIFO) | Tracks most recently consulted patient on top |
+![System Architecture](assets/system-architecture.jpg)
+
+```mermaid
+flowchart TD
+    Main["hospital.c (Main Controller & Auth)"]
+    Hdr["hospital.h (Shared Structs & Externs)"]
+    Owner["owner.c / owner.h (Departments & Doctors)"]
+    Patient["patient.c / patient.h (Patients, Queue & History)"]
+
+    OwnerDB[("hospital_owner.data")]
+    ListDB[("patient_list.data")]
+    QueueDB[("patient_queue.data")]
+    ConsultDB[("patient_consulted.data")]
+
+    Hdr -. included by .-> Main
+    Hdr -. included by .-> Owner
+    Hdr -. included by .-> Patient
+
+    Main --> Owner
+    Main --> Patient
+
+    Owner -- "save_data / read_data" --> OwnerDB
+    Patient -- "Registered List + next ID" --> ListDB
+    Patient -- "FIFO Waiting Queue" --> QueueDB
+    Patient -- "LIFO Consulted Stack" --> ConsultDB
+```
+
+---
+
+## Program Flow & Working
+
+![Program Flow](assets/program-flow.jpg)
+
+```mermaid
+flowchart TD
+    Start(["START"]) --> Load["Load Saved Data (read_data, read_patient_data)"]
+    Load --> CheckName{"First Run? (depa == NULL)"}
+    CheckName -- Yes --> AskName["Enter Hospital Name"]
+    CheckName -- No --> MainMenu
+    AskName --> MainMenu["Main Menu (1: Owner, 2: User, 3: Exit)"]
+
+    MainMenu -- "1" --> OwnerAuth{"Owner PIN == 1234? (Max 3 Tries)"}
+    OwnerAuth -- "Fail x3" --> Exit(["EXIT"])
+    OwnerAuth -- "Pass (First Run)" --> Setup["Setup Departments (1-5) & Doctors (1-5/Dept)"]
+    Setup --> OwnerMenu
+    OwnerAuth -- "Pass (Existing)" --> OwnerMenu["Owner Menu (E, D, C, R, P, S, Q)"]
+    OwnerMenu -- "S" --> SaveOwner["Save hospital_owner.data"]
+    SaveOwner --> OwnerMenu
+    OwnerMenu -- "Q" --> MainMenu
+
+    MainMenu -- "2" --> CheckDepa{"depa_cnt > 0?"}
+    CheckDepa -- No --> MainMenu
+    CheckDepa -- Yes --> UserAuth{"User PIN == 1111? (Max 3 Tries)"}
+    UserAuth -- "Fail x3" --> Exit
+    UserAuth -- Pass --> Welcome["Show Departments & Doctors"]
+    Welcome --> PatientMenu["Patient Menu (1-9)"]
+    PatientMenu -- "1: Register" --> SaveAll["Auto-save 3 Patient Files"]
+    PatientMenu -- "4: Enqueue" --> SaveAll
+    PatientMenu -- "5: Call Next" --> SaveAll
+    PatientMenu -- "7: Delete" --> SaveAll
+    PatientMenu -- "8: Save Data" --> SaveAll
+    SaveAll --> PatientMenu
+    PatientMenu -- "9: Main Menu" --> MainMenu
+
+    MainMenu -- "3" --> Exit
+```
+
+### Patient Consultation Lifecycle (Queue -> History)
+
+```mermaid
+sequenceDiagram
+    participant List as Registered List (node)
+    participant Queue as Waiting Queue (front/rear)
+    participant Stack as Consulted Stack (top)
+    participant Files as Binary Files (.data)
+
+    Note over List,Files: 1. Register Patient (Option 1)
+    List->>Files: Append node, increment id -> patient_list.data
+
+    Note over List,Files: 2. Add to Queue (Option 4)
+    List->>Queue: Copy patient record if not already queued
+    Queue->>Files: Save FIFO queue -> patient_queue.data
+
+    Note over List,Files: 3. Call Next Patient (Option 5)
+    Queue->>Stack: Dequeue front & push onto top of stack
+    Stack->>Files: Update patient_queue.data & patient_consulted.data
+```
+
+---
+
+## Data Structures & File Persistence
+
+| Component | Structure Used | Max Capacity / Behavior | Persistence File |
+| :--- | :--- | :--- | :--- |
+| **Departments** | Dynamic Array (`department *depa`) + `depart[5]` | Up to 5 departments (`EMERGENCY` at index `0`) | `hospital_owner.data` |
+| **Doctors** | Dynamic Array (`doctor_data *doc`) per department | Up to 5 doctors per department | `hospital_owner.data` |
+| **Registered Patients** | Singly Linked List (`pd *node`) | Dynamic; stores `id` counter + all nodes | `patient_list.data` |
+| **Waiting Queue** | FIFO Linked Queue (`pd *front`, `pd *rear`) | Dynamic; unique IDs only | `patient_queue.data` |
+| **Consulted History** | LIFO Linked Stack (`pd *top`) | Dynamic; latest consulted patient on top | `patient_consulted.data` |
+
+---
+
+## Project File Structure
 
 ```text
-[ Registered List (node) ] ──enqueue──> [ Waiting Queue (front -> rear) ] ──dequeue──> [ Consulted Stack (top) ]
-    patient_list.data                       patient_queue.data                          patient_consulted.data
+HOSPITAL_MANAGMENT/
+├── assets/
+│   ├── system-architecture.jpg   # System architecture diagram
+│   └── program-flow.jpg          # End-to-end program flowchart
+├── hospital.h                    # Shared structs (doctor_data, department, pd) & extern globals
+├── hospital.c                    # Entry point, authentication, and main/sub-menu controllers
+├── owner.h                       # Owner module function prototypes
+├── owner.c                       # Department/doctor CRUD & hospital_owner.data file I/O
+├── patient.h                     # Patient module function prototypes
+├── patient.c                     # Patient list, FIFO queue, LIFO stack & 3-file persistence
+└── README.md                     # Project documentation
 ```
 
 ---
 
-## 📂 Project Structure
+## How to Compile & Run
 
-```text
-Hospital-Management-System/
-│
-├── hospital.h              # Shared structs (doctor_data, department, pd) and extern globals
-├── hospital.c              # Entry point (main), authentication, and menu routing
-│
-├── owner.h                 # Owner module function prototypes
-├── owner.c                 # Department/doctor management and hospital_owner.data I/O
-│
-├── patient.h               # Patient module function prototypes
-├── patient.c               # Patient list, queue, history stack, and 3-file persistence
-│
-└── README.md               # Project documentation
-```
+> **Platform Note:** This project uses `<stdio_ext.h>` (`__fpurge(stdin)`), which is available on **Linux (glibc / GCC)**.
 
----
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/AxayRam/<your-repo-name>.git
+   cd <your-repo-name>
+   ```
 
-## ⚙️ Prerequisites
+2. **Compile all source files together:**
+   ```bash
+   cc hospital.c owner.c patient.c -o hospital
+   ```
+   *(Or using `gcc`:)*
+   ```bash
+   gcc -Wall -Wextra hospital.c owner.c patient.c -o hospital
+   ```
 
-Before compiling and running the project, ensure the following are available:
-
-- **Operating System:** Linux (or WSL with glibc)
-- **Compiler:** `gcc` or `cc` (C99 or later)
-- **Standard Library:** GNU C Library (`glibc`)
-
-> **Note:** This project uses `<stdio_ext.h>` and `__fpurge(stdin)`, which are GNU/Linux extensions and are not available in standard Windows MSVC/MinGW or macOS toolchains.
+3. **Run the application:**
+   ```bash
+   ./hospital
+   ```
 
 ---
 
-## 🚀 Compilation & Execution
+## Default Credentials
 
-### Step 1: Clone the Repository
-
-```bash
-git clone https://github.com/AxayRam/Hospital-Management-System.git
-```
-
-### Step 2: Navigate to the Project Directory
-
-```bash
-cd Hospital-Management-System
-```
-
-### Step 3: Compile the Source Files
-
-```bash
-gcc -Wall -Wextra hospital.c owner.c patient.c -o hospital
-```
-
-### Step 4: Run the Application
-
-```bash
-./hospital
-```
+| Role | Default PIN | Lockout Policy |
+| :--- | :---: | :--- |
+| **Owner Login** | `1234` | Exits after 3 consecutive invalid attempts |
+| **User Login** | `1111` | Exits after 3 consecutive invalid attempts |
 
 ---
 
-## 🖥️ Application Usage
+## Menu Reference
 
-On launch, the main menu provides three options:
+### Owner Menu
+| Key | Action |
+| :---: | :--- |
+| `E` / `e` | Add a new department and its doctors (max 5 departments) |
+| `D` / `d` | Delete a department (`EMERGENCY` cannot be deleted) |
+| `C` / `c` | Add doctor(s) to an existing department (max 5 doctors/department) |
+| `R` / `r` | Remove a doctor from a department |
+| `P` / `p` | Print hospital name, departments, and all doctors |
+| `S` / `s` | Save owner data to `hospital_owner.data` |
+| `Q` / `q` | Return to Main Menu |
 
-| Option | Description |
-| --- | --- |
-| `1` | Owner Login |
-| `2` | User Login |
-| `3` | Exit Application |
-
-On the very first run (when `hospital_owner.data` does not exist), enter the **Hospital Name** and log into the **Owner Portal** to configure departments and doctors.
-
-### Owner Portal Menu
-
-| Key | Operation | Description |
-| --- | --- | --- |
-| `E` / `e` | Add Department | Create a new department and add its doctors (max 5) |
-| `D` / `d` | Delete Department | Remove a non-`EMERGENCY` department |
-| `C` / `c` | Add Doctor | Add doctor(s) to an existing department (max 5) |
-| `R` / `r` | Remove Doctor | Remove a doctor from a department |
-| `P` / `p` | Print Details | Display hospital, department, and doctor records |
-| `S` / `s` | Save Data | Save owner data to `hospital_owner.data` |
-| `Q` / `q` | Quit | Return to the main menu |
-
-### Patient Portal Menu
-
-| Option | Operation | Description |
-| --- | --- | --- |
-| `1` | Register Patient | Create a new patient record with auto-generated ID |
-| `2` | View All Patients | Display all registered patients |
-| `3` | Search Patient | Find and display a patient by ID |
-| `4` | Add to Queue | Add a registered patient to the waiting queue |
-| `5` | Call Next Patient | Dequeue the next patient and record as consulted |
-| `6` | Last Consulted | Display the most recently consulted patient |
-| `7` | Delete Patient | Remove a patient from list, queue, and history |
-| `8` | Save Patient Data | Manually save all three patient data files |
-| `9` | Main Menu | Return to the main menu |
+### Patient / User Menu
+| Option | Action |
+| :---: | :--- |
+| `1` | Register a new patient (auto-saves `patient_list.data`) |
+| `2` | View all registered patients |
+| `3` | Search for a patient by ID |
+| `4` | Add a registered patient to the waiting queue (auto-saves `patient_queue.data`) |
+| `5` | Call next patient from queue & record consultation (auto-saves queue & history) |
+| `6` | View last consulted patient (`peek`) |
+| `7` | Delete a patient by ID from list, queue, and history (auto-saves all 3 files) |
+| `8` | Manually save all 3 patient data files |
+| `9` | Return to Main Menu |
 
 ---
 
-## 💾 File Persistence & Data Storage
+## Author
 
-The application stores state in four separate binary files inside the working directory and reloads them automatically on startup:
-
-| File Name | Stored Information |
-| --- | --- |
-| `hospital_owner.data` | Hospital name, department count, department names, and doctor records |
-| `patient_list.data` | Next auto-increment patient ID and registered patient list |
-| `patient_queue.data` | Patients currently waiting in the FIFO consultation queue |
-| `patient_consulted.data` | Consulted patient history stack (LIFO) |
-
-### Persistence Workflow
-
-1. **Startup:** Reads `hospital_owner.data`, `patient_list.data`, `patient_queue.data`, and `patient_consulted.data` if present.
-2. **Operations:** Updates in-memory arrays, linked list, queue, and stack during runtime.
-3. **Saving:** Owner changes save via `S` / `s`; patient changes save automatically after register/enqueue/consult/delete and manually via option `8`.
-4. **Restart:** Restores previous hospital setup, patient IDs, waiting queue, and consultation history seamlessly.
-
----
-
-## 🔐 Default Login Credentials
-
-| User Role | Default Password |
-| --- | --- |
-| **Owner** | `1234` |
-| **User** | `1111` |
-
-> **Security Note:** These hardcoded PINs are intended for academic/demonstration purposes. Production systems should use salted password hashing and external credential storage.
-
----
-
-## 🎯 Learning Outcomes
-
-- Designing multi-file C projects with clean `.h` / `.c` separation
-- Managing nested dynamic arrays with `malloc()`, `realloc()`, `memmove()`, and `free()`
-- Implementing singly linked lists, FIFO queues, and LIFO stacks from scratch
-- Serializing and deserializing dynamic linked structures using binary file I/O
-
----
-
-## 👨‍💻 Author
-
-**AxayRam**  
-Electronics & Communication Engineering | Embedded Systems & C Programming  
-GitHub: [https://github.com/AxayRam](https://github.com/AxayRam)
-
----
-
-⭐ If you find this project helpful, feel free to star the repository!
+Developed by **[AxayRam (RAM AXAY)](https://github.com/AxayRam)**.
